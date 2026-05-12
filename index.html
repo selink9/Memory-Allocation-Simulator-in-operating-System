@@ -1,0 +1,119 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Memory Allocation Simulator — Glass v3 Final</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+  <header class="topbar">
+    <div class="brand">Memory Allocation Simulator</div>
+    <div class="header-actions">
+      <button id="themeToggle" class="btn btn-ghost" title="Toggle theme">🌓</button>
+      <select id="sampleSelect" class="select">
+        <option value="">Load sample...</option>
+        <option value="sample1">Sample 1 — Basic</option>
+        <option value="sample2">Sample 2 — Fragmentation</option>
+        <option value="sample3">Sample 3 — Full Fit</option>
+      </select>
+      <button id="downloadTrace" class="btn btn-ghost">Export Trace</button>
+      <button id="downloadPNG" class="btn">Export PNG</button>
+    </div>
+  </header>
+
+  <main class="app layout">
+    <aside class="sidebar card" id="sidebar">
+      <div class="card-header"><h3>Inputs</h3></div>
+
+      <label class="field">
+        <span>Block size</span>
+        <div class="row">
+          <input id="blockSize" type="number" min="1" placeholder="e.g. 100">
+          <button id="addBlock" class="btn">Add</button>
+        </div>
+      </label>
+      <div class="row small-actions">
+        <button id="clearBlocks" class="btn btn-ghost">Clear Blocks</button>
+      </div>
+
+      <label class="field">
+        <span>Process size</span>
+        <div class="row">
+          <input id="processSize" type="number" min="1" placeholder="e.g. 45">
+          <button id="addProcess" class="btn">Add</button>
+        </div>
+      </label>
+      <div class="row small-actions">
+        <button id="clearProcesses" class="btn btn-ghost">Clear Processes</button>
+      </div>
+
+      <label class="field">
+        <span>Algorithm</span>
+        <select id="algorithm" class="select">
+          <option value="first">First Fit</option>
+          <option value="best">Best Fit</option>
+          <option value="worst">Worst Fit</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Animation speed (steps/sec)</span>
+        <input id="speed" type="number" min="1" value="3">
+      </label>
+
+      <div class="controls">
+        <button id="init" class="btn accent">Init</button>
+        <button id="play" class="btn" title="Play">Play ▶</button>
+        <button id="pause" class="btn btn-ghost" title="Pause">Pause ❚❚</button>
+        <button id="stepBack" class="btn btn-ghost" title="Step Back">◀ Step</button>
+        <button id="stepFwd" class="btn btn-ghost" title="Step Forward">Step ▶</button>
+        <button id="reset" class="btn btn-ghost" title="Reset All">Reset</button>
+      </div>
+    </aside>
+
+    <section class="main card">
+      <div class="top-row">
+        <div>
+          <h2>Memory Map</h2>
+          <p class="muted">Visual representation of blocks and allocations</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="dot dot-alloc"></div> Allocated <span id="statAllocated">0</span></div>
+          <div class="stat"><div class="dot dot-free"></div> Free <span id="statUnallocated">0</span></div>
+          <div class="stat">Avg Frag <strong id="statFrag">-</strong></div>
+        </div>
+      </div>
+
+      <canvas id="memoryCanvas" width="900" height="140" class="memory-canvas"></canvas>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="table">Processes</button>
+        <button class="tab" data-tab="trace">Trace</button>
+      </div>
+
+      <div class="tab-panel" id="table">
+        <table id="processTable" class="table">
+          <thead><tr><th>PID</th><th>Size</th><th>Status</th><th>Block</th><th>Frag</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="tab-panel hidden" id="trace">
+        <div id="traceLog" class="trace"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2025 Memory Allocation Simulator — by Keshav Arora
+  </footer>
+
+  <script src="ui.js"></script>
+  <script src="algos.js"></script>
+  <script src="anim.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
